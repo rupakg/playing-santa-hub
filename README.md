@@ -1,15 +1,29 @@
-# Hub
+# Playing Santa: Gifts Unwrapped (Hub)
 
 Calendar page for the series: 16 numbered boxes. Locked boxes show "Gift N opens on <date>", opened boxes link to the app and post, with an optional local "I opened this" mark (localStorage only). Plain HTML, no build step. MIT licensed.
 
 - All dates, names, accents and URLs come from `series-config.json` (edit `templates/series-config.json`, then run `python execution/scripts/holiday_sync_templates.py`). Empty `appUrl`, `postUrl` and `introPostUrl` render as "link coming soon".
 - Preview any day: add `?today=2026-12-20` to the URL.
-- Run locally: `python3 -m http.server`, then open the printed address.
-- Checks: `npm run lint`, `npm run build`.
 - Maintenance: see `MAINTENANCE.md`.
 - OG image slot: `og/og.png` (1200 x 630); replace the `REPLACE_ME` host in `index.html`.
 
-License: MIT, see `LICENSE`.
+## Stack
+
+Plain HTML, CSS and ES modules. No dependencies, no build step, no backend, no third-party scripts, no API keys. The optional "I opened this" mark is remembered in `localStorage` only.
+
+## Run it
+
+```
+python3 -m http.server 9000   # then open http://localhost:9000 (ES modules need http, not file://)
+npm run lint
+npm run build                 # repo check: LICENSE, README, disclaimer, no third-party scripts, key scan
+```
+
+Local port: 9000 (hub), 9001 for gift 1, 9002 for gift 2, and so on (9000 + gift number).
+
+## License
+
+MIT, see `LICENSE`. Hosting: Vercel (`*.vercel.app`).
 
 ## Responsive checklist
 
