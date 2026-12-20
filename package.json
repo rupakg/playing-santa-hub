@@ -1,0 +1,13 @@
+{
+  "name": "playing-santa-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Gift calendar hub. Plain HTML/CSS/JS, no dependencies, no build step.",
+  "scripts": {
+    "lint": "node scripts/lint.mjs",
+    "build": "node scripts/check-repo.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

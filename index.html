@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- Text between cfg markers is written by execution/scripts/holiday_sync_templates.py from series-config.json. Do not edit by hand. -->
+<html lang="en" data-skin="warm">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title><!--cfg:seriesName-->Playing Santa: Gifts Unwrapped<!--/cfg--></title>
+  <meta name="description" content="Sixteen free, open-source holiday gifts. No sign-up, no ads, no tracking. One opens each day.">
+  <meta name="theme-color" content="#FBF6EE">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="<!--cfg:seriesName-->Playing Santa: Gifts Unwrapped<!--/cfg-->">
+  <meta property="og:description" content="Sixteen free, open-source holiday gifts. No sign-up, no ads, no tracking. One opens each day.">
+  <meta property="og:image" content="https://REPLACE_ME.vercel.app/og/og.png">
+  <meta property="og:url" content="https://REPLACE_ME.vercel.app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<!--cfg:seriesName-->Playing Santa: Gifts Unwrapped<!--/cfg-->">
+  <meta name="twitter:image" content="https://REPLACE_ME.vercel.app/og/og.png">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="hub.js"></script>
+</head>
+<body class="hub">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-pill">
+        <span class="brand-mark" id="brand-mark"></span>
+        <span class="site-brand" id="brand"><!--cfg:seriesName-->Playing Santa: Gifts Unwrapped<!--/cfg--></span>
+        <span class="nav-count" id="nav-count" hidden></span>
+      </div>
+    </div>
+  </header>
+  <main class="site-main" id="main" tabindex="-1">
+    <div class="container">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="pill-eyebrow fx-fade-rise"><span id="eyebrow-star"></span>Free holiday gifts</p>
+          <h1 id="page-title" class="fx-fade-rise" style="--i: 1"><!--cfg:seriesName-->Playing Santa: Gifts Unwrapped<!--/cfg--></h1>
+          <p class="lede fx-fade-rise" style="--i: 2">Sixteen small web apps, made as gifts. One box opens each day, and each comes with the story of how it was built.</p>
+          <ul class="trust fx-fade-rise" style="--i: 3" aria-label="What you get">
+            <li>Free</li>
+            <li>Open source</li>
+            <li>No sign-up</li>
+            <li>No tracking</li>
+          </ul>
+          <p class="hero-link fx-fade-rise" style="--i: 4" id="intro-link"></p>
+        </div>
+        <aside class="feature-shell fx-fade-rise" style="--i: 2" id="feature" aria-label="Latest gift"></aside>
+      </section>
+
+      <noscript><p>This calendar needs JavaScript to show which boxes are open.</p></noscript>
+
+      <div class="section-head">
+        <h2>The calendar</h2>
+        <p>Each box opens at midnight, your time. Once it is open, it stays open.</p>
+      </div>
+      <ol class="gift-grid" id="gift-grid" aria-label="Gift calendar"></ol>
+      <p class="data-as-of" id="today-note" hidden></p>
+    </div>
+  </main>
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>
