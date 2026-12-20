@@ -54,7 +54,12 @@
 }
 
 /* ---------- Hero: editorial split ---------- */
-.hub .site-main { padding-block: var(--space-7) var(--space-8); }
+.hub .site-main { padding-block: 0 var(--space-8); }
+/* Header is a floating, transparent pill; the hero band slides up under it so the tinted area starts at the top of the page. */
+.hub { --nav-h: 3.5rem; }
+.hub .site-header { background: transparent; border-bottom: 0; }
+.hub .nav-pill { min-height: var(--nav-h); }
+.hub .hero-band { margin-top: calc(-1 * (var(--space-3) + var(--safe-top) + var(--nav-h))); padding-top: calc(var(--space-3) + var(--safe-top) + var(--nav-h) + var(--space-6)); }
 .hero { display: grid; gap: var(--space-7); align-items: center; }
 .hero-copy { display: grid; gap: var(--space-5); justify-items: start; min-width: 0; }
 .pill-eyebrow {
