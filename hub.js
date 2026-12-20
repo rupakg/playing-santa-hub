@@ -186,8 +186,25 @@ if (new URLSearchParams(location.search).has("today")) {
   note.hidden = false;
 }
 
+// "Made with <heart> by <author>" plus a Follow row, rendered from config.author. Same markup as shell.js.
+function authorCredit() {
+  const a = config.author;
+  const made = el("p", { class: "footer-credit" },
+    "Made with ",
+    el("span", { role: "img", "aria-label": "love", text: "\u2764\uFE0F" }),
+    " by ",
+    el("a", { href: a.url, rel: "noopener", text: a.name }));
+  const follow = el("div", { class: "footer-links" }, el("span", { text: "Follow:" }));
+  a.follow.forEach((f, i) => {
+    if (i > 0) follow.append(el("span", { "aria-hidden": "true", text: "|" }));
+    follow.append(el("a", { href: f.url, rel: "noopener", text: f.label }));
+  });
+  return [made, follow];
+}
+
 const footer = document.getElementById("site-footer");
 footer.replaceChildren(el("div", { class: "container" },
   el("p", { text: config.disclaimer }),
-  el("div", { class: "footer-links" }, el("a", { href: config.licenseUrl, rel: "noopener", text: "MIT License" }))
+  el("div", { class: "footer-links" }, el("a", { href: config.licenseUrl, rel: "noopener", text: "MIT License" })),
+  ...authorCredit()
 ));
