@@ -1,6 +1,10 @@
 # Playing Santa: Gifts Unwrapped (Hub)
 
-Calendar page for the Playing Santa: Gifts Unwrapped series, the [Gifting Apps Hub](https://playing-santa-hub.vercel.app/): 16 numbered boxes. Locked boxes show "Gift N opens on <date>", opened boxes link to the app and post, with an optional local "I opened this" mark (localStorage only). Plain HTML, no build step. MIT licensed.
+Part of the Playing Santa: Gifts Unwrapped series.
+
+Try it: [Gifting Apps Hub](https://playing-santa-hub.vercel.app/)
+
+Calendar page for the series: 16 numbered boxes. Locked boxes show "Gift N opens on <date>", opened boxes link to the app and post, with an optional local "I opened this" mark (localStorage only). Plain HTML, no build step. MIT licensed.
 
 - All dates, names, accents and URLs come from `series-config.json` (edit `templates/series-config.json`, then run `python execution/scripts/holiday_sync_templates.py`). Empty `appUrl`, `postUrl` and `introPostUrl` render as "link coming soon".
 - Preview any day: add `?today=2026-12-20` to the URL.
