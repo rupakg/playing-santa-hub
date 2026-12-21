@@ -43,3 +43,15 @@ export function snowfield(count = 14) {
   }
   return frag;
 }
+
+/** An opened gift box: lid tilted off, ribbon bow, sparkles rising. Body and lid use currentColor. */
+export function openGiftSVG({ size = 56, ribbon = GOLD } = {}) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">
+<rect x="10" y="32" width="44" height="26" rx="3" fill="currentColor" opacity="0.92"/>
+<rect x="29" y="32" width="6" height="26" fill="${ribbon}"/>
+<rect x="8" y="28" width="48" height="7" rx="2" fill="currentColor"/>
+<g transform="rotate(-18 46 16)"><rect x="34" y="12" width="26" height="8" rx="2.5" fill="currentColor"/><rect x="45" y="12" width="4" height="8" fill="${ribbon}"/></g>
+<path d="M32 6v10M27 11h10M18 14v6M15 17h6M48 30v0" stroke="${ribbon}" stroke-width="2.25" stroke-linecap="round"/>
+<path d="M22 7l1.2 3 3 1.2-3 1.2L22 15.4l-1.2-3-3-1.2 3-1.2Z" fill="${ribbon}"/>
+</svg>`;
+}

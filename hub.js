@@ -2,7 +2,7 @@
 // Preview: add ?today=YYYY-MM-DD to the URL to test locked and opened states.
 import config from "./series-config.js";
 import { sparkleSVG, revealOnScroll } from "./tokens/graphics.js";
-import { starSVG, arrowSVG, giftSVG, snowfield } from "./hub-art.js";
+import { starSVG, arrowSVG, giftSVG, openGiftSVG, snowfield } from "./hub-art.js";
 
 const STORE_KEY = "ps-hub-opened";
 
@@ -153,8 +153,11 @@ gifts.forEach((g, i) => {
   const shell = el("li", { class: `gift-shell fx-reveal gift-shell--${i % 2 === 0 ? "red" : "green"}`, "data-state": opened ? "open" : "locked", style: `--i:${i % 4}` });
   const card = el("article", { class: "gift-card" });
   const head = el("div", { class: "gift-head" },
-    el("p", { class: "num", text: String(g.n).padStart(2, "0") }),
-    svgHolder("gift-art", opened ? sparkleSVG({ size: 20, index: i }) : giftSVG({ size: 30, ribbon: "currentColor" })),
+    el("p", { class: "gift-num" },
+      opened ? svgHolder("gift-spark", sparkleSVG({ size: 20, index: i })) : document.createTextNode(""),
+      el("span", { class: "num", text: String(g.n).padStart(2, "0") }),
+    ),
+    svgHolder(opened ? "gift-art gift-art--open" : "gift-art", opened ? openGiftSVG({ size: 56 }) : giftSVG({ size: 30, ribbon: "currentColor" })),
   );
   card.append(head);
   if (opened) {
