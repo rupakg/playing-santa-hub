@@ -74,7 +74,7 @@ navCount.textContent = `${openCount} of ${gifts.length} open`;
 navCount.hidden = false;
 
 const intro = document.getElementById("intro-link");
-intro.replaceChildren(textLink(config.introPostUrl, "Read the intro post"));
+intro.replaceChildren(pillButton(config.introPostUrl, "Read the intro post", "intro"));
 
 // Feature panel: a swipeable carousel of the opened gifts only. Starts on the latest. Before Gift 1 opens it shows one wrapped slide.
 const feature = document.getElementById("feature");

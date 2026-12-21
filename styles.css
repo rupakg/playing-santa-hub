@@ -81,7 +81,9 @@
   font-size: var(--text-sm); font-weight: 500; color: var(--text);
   background: var(--surface); box-shadow: 0 0 0 1px var(--ring), inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
-.hero-link { margin: 0; }
+.hero-link { margin: var(--space-2) 0 0; }
+.hero-link .btn { min-height: 3.25rem; padding-inline: var(--space-6); font-size: 1.0625rem; box-shadow: var(--shadow-2); }
+.hero-link .btn-icon { display: inline-flex; }
 
 /* ---------- Feature panel (double bezel, evergreen core) ---------- */
 .feature-shell { padding: 8px; border-radius: 2rem; background: rgba(30, 59, 49, 0.07); box-shadow: 0 0 0 1px rgba(30, 59, 49, 0.1); min-width: 0; }
