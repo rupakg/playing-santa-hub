@@ -238,3 +238,4 @@
 .gift-shell--red .text-link:focus-visible, .gift-shell--green .text-link:focus-visible, .gift-shell--red .mark input:focus-visible, .gift-shell--green .mark input:focus-visible { outline-color: #FFFFFF; }
 .gift-shell--red.is-marked, .gift-shell--green.is-marked { box-shadow: 0 0 0 2px var(--gold); }
 .gift-shell--red .opens-on, .gift-shell--green .opens-on { background: rgba(0, 0, 0, 0.28); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35); }
+.gift-shell--red .locked-title, .gift-shell--green .locked-title, .gift-shell--red h3, .gift-shell--green h3 { color: #FFFFFF; }

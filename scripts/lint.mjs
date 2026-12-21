@@ -23,7 +23,7 @@ for (const f of walk(".")) {
   } else if (ext === ".html") {
     const t = readFileSync(f, "utf8");
     if (!/<html[^>]+lang=/.test(t)) errors.push(`${f}: missing html lang`);
-    if (!/<title>/.test(t)) errors.push(`${f}: missing title`);
+    if (!/<title[\s>]/.test(t)) errors.push(`${f}: missing title`);
     if (!/class="skip-link"/.test(t)) errors.push(`${f}: missing skip link`);
     if (!/viewport/.test(t)) errors.push(`${f}: missing viewport meta`);
   }
