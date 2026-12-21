@@ -40,16 +40,18 @@ function svgHolder(cls, markup) {
   return span;
 }
 /** Text link with a small arrow, or a plain "coming soon" note while the URL is empty. */
-function textLink(url, label) {
+function textLink(url, label, newTab = false) {
   if (!url) return el("span", { class: "link-pending", text: `${label} (link coming soon)` });
   const a = el("a", { class: "text-link", href: url });
+  if (newTab) { a.target = "_blank"; a.rel = "noopener"; }
   a.append(document.createTextNode(label), svgHolder("arrow", arrowSVG(12)));
   return a;
 }
 /** Pill button with a nested arrow circle, or a pending note. */
-function pillButton(url, label, variant) {
+function pillButton(url, label, variant, newTab = false) {
   if (!url) return el("span", { class: "link-pending", text: `${label} (link coming soon)` });
   const a = el("a", { class: `btn btn--${variant}`, href: url });
+  if (newTab) { a.target = "_blank"; a.rel = "noopener"; }
   a.append(el("span", { text: label }), svgHolder("btn-icon", arrowSVG(14)));
   return a;
 }
@@ -91,7 +93,7 @@ if (deck.length) {
       el("p", { class: "feature-num", text: `Gift ${g.n}` }),
       el("h2", { class: "feature-name", text: isOpen ? g.name : "A wrapped surprise" }),
       isOpen
-        ? el("div", { class: "feature-actions" }, pillButton(g.appUrl, "Open the app", "light"), pillButton(g.postUrl, "Read the story", "ghost-light"))
+        ? el("div", { class: "feature-actions" }, pillButton(g.appUrl, "Open the app", "light", true), pillButton(g.postUrl, "Read the story", "ghost-light"))
         : el("p", { class: "feature-note", text: `Opens on ${formatDate(g.release)}` }),
     );
     return el("div", { class: "feature-slide", role: "group", "aria-roledescription": "slide", "aria-label": `Gift ${g.n} of ${gifts.length}`, "data-state": isOpen ? "open" : "locked" },
@@ -148,7 +150,7 @@ if (deck.length) {
 const grid = document.getElementById("gift-grid");
 gifts.forEach((g, i) => {
   const opened = g.release <= today;
-  const shell = el("li", { class: "gift-shell fx-reveal", "data-state": opened ? "open" : "locked", style: `--accent:${g.accent}; --i:${i % 4}` });
+  const shell = el("li", { class: `gift-shell fx-reveal gift-shell--${i % 2 === 0 ? "red" : "green"}`, "data-state": opened ? "open" : "locked", style: `--i:${i % 4}` });
   const card = el("article", { class: "gift-card" });
   const head = el("div", { class: "gift-head" },
     el("p", { class: "num", text: String(g.n).padStart(2, "0") }),
@@ -158,7 +160,7 @@ gifts.forEach((g, i) => {
   if (opened) {
     card.append(
       el("h3", { text: g.name }),
-      el("div", { class: "links" }, textLink(g.appUrl, "Open app"), textLink(g.postUrl, "Build story")),
+      el("div", { class: "links" }, textLink(g.appUrl, "Open app", true), textLink(g.postUrl, "Build story")),
     );
     const input = el("input", { type: "checkbox", id: `mark-${g.n}` });
     input.checked = marks.has(g.n);

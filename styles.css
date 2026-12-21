@@ -220,3 +220,21 @@
   .progress-fill { animation: hub-fill 1400ms var(--ease-hub) 300ms both; }
   @keyframes hub-fill { from { transform: scaleX(0); } to { transform: scaleX(var(--p, 0)); } }
 }
+
+/* Alternating panel colors: odd gifts red, even gifts green. White text, both pass 6:1 or better. */
+.gift-shell--red { --panel: #A8322D; --panel-deep: #8C2823; }
+.gift-shell--green { --panel: #1E6B3A; --panel-deep: #175530; }
+.gift-shell--red, .gift-shell--green { --accent: #FFFFFF; background: color-mix(in srgb, var(--panel) 14%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--panel) 35%, transparent); }
+.gift-shell--red .gift-card, .gift-shell--green .gift-card,
+.gift-shell--red[data-state="locked"] .gift-card, .gift-shell--green[data-state="locked"] .gift-card {
+  background: var(--panel); color: #FFFFFF; box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25), var(--shadow-2);
+}
+.gift-shell[data-state="locked"].gift-shell--red .gift-card, .gift-shell[data-state="locked"].gift-shell--green .gift-card { background: var(--panel-deep); }
+.gift-shell--red .num, .gift-shell--green .num, .gift-shell--red .gift-art, .gift-shell--green .gift-art,
+.gift-shell--red[data-state="locked"] .num, .gift-shell--green[data-state="locked"] .num,
+.gift-shell--red[data-state="locked"] .gift-art, .gift-shell--green[data-state="locked"] .gift-art { color: #FFFFFF; }
+.gift-shell--red .text-link, .gift-shell--green .text-link, .gift-shell--red .mark, .gift-shell--green .mark,
+.gift-shell--red .opens-on, .gift-shell--green .opens-on, .gift-shell--red .link-pending, .gift-shell--green .link-pending { color: #FFFFFF; }
+.gift-shell--red .text-link:focus-visible, .gift-shell--green .text-link:focus-visible, .gift-shell--red .mark input:focus-visible, .gift-shell--green .mark input:focus-visible { outline-color: #FFFFFF; }
+.gift-shell--red.is-marked, .gift-shell--green.is-marked { box-shadow: 0 0 0 2px var(--gold); }
+.gift-shell--red .opens-on, .gift-shell--green .opens-on { background: rgba(0, 0, 0, 0.28); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35); }

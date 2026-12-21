@@ -22,7 +22,8 @@ function walk(dir, out = []) {
   return out;
 }
 const read = (p) => readFileSync(p, "utf8");
-const stripCfg = (t) => t.replace(/<!--cfg:\w+-->[\s\S]*?<!--\/cfg-->/g, ""); // regions the sync script fills from config
+const stripCfg = (t) =>
+  t.replace(/<!--cfg:\w+-->[\s\S]*?<!--\/cfg-->/g, "").replace(/<(title|meta)\b[^>]*data-cfg="\w+"[^>]*>(?:[^<]*<\/title>)?/g, ""); // regions the sync script fills from config
 
 // 1. LICENSE and README
 if (!existsSync("LICENSE") || !/MIT License/.test(read("LICENSE"))) fail("LICENSE (MIT) missing");
