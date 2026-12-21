@@ -241,3 +241,8 @@
 .gift-head .gift-art--open { margin-top: -2px; }
 
 @media (min-width: 720px) { .section-head { max-width: none; } }
+
+/* Small screens: center the MIT link and pull it up under the disclaimer (its 44px tap height supplies the gap). */
+@media (max-width: 599px) {
+  .hub .site-footer .container > .footer-links:not(.footer-follow) { justify-content: center; margin-top: calc(-1 * var(--space-3)); }
+}
