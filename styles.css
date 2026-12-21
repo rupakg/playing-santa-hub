@@ -239,3 +239,5 @@
 .gift-num { margin: 0; display: inline-flex; align-items: center; gap: var(--space-2); }
 .gift-num .gift-spark { display: inline-flex; color: var(--gold); }
 .gift-head .gift-art--open { margin-top: -2px; }
+
+@media (min-width: 720px) { .section-head { max-width: none; } }
