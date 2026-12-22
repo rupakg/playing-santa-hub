@@ -56,8 +56,8 @@ function pillButton(url, label, variant, newTab = false) {
   return a;
 }
 
-const SHARE_INTRO = "I am playing Santa this year and giving out FREE gift apps. Check out my playful experiment:";
-const SHARE_SIGNOFF = "- With love, Rupak Ganguly";
+// Sign-off sits before the link so the link is the last thing in the message (best chance of a rich preview card).
+const SHARE_TEXT = "I am playing Santa this year and giving out FREE gift apps. - With love, Rupak Ganguly\n\nCheck out my playful experiment:";
 
 /** Share pill: native share sheet where available, otherwise copies the message with the hub link. */
 function shareButton() {
@@ -73,13 +73,12 @@ function shareButton() {
     timer = setTimeout(() => { label.textContent = "Share"; status.textContent = ""; }, 2200);
   };
   btn.addEventListener("click", async () => {
-    // The whole message goes in `text` so the sign-off lands after the link (a separate `url` field is always appended last).
-    const message = `${SHARE_INTRO} ${url} ${SHARE_SIGNOFF}`;
-    const data = { title: config.seriesName, text: message };
+    // Two fields: the share sheet puts `text` first and `url` last in the draft.
+    const data = { title: config.seriesName, text: SHARE_TEXT, url };
     if (navigator.share) {
       try { await navigator.share(data); return; } catch (err) { if (err && err.name === "AbortError") return; }
     }
-    try { await navigator.clipboard.writeText(message); flash("Message copied"); }
+    try { await navigator.clipboard.writeText(`${SHARE_TEXT} ${url}`); flash("Message copied"); }
     catch { flash("Copy: " + url); }
   });
   return btn;
