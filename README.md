@@ -8,7 +8,6 @@ Calendar page for the series: 16 numbered boxes. Locked boxes show "Gift N opens
 
 - All dates, names, accents and URLs come from `series-config.json` (edit `templates/series-config.json`, then run `python execution/scripts/holiday_sync_templates.py`). Empty `appUrl`, `postUrl` and `introPostUrl` render as "link coming soon".
 - Preview any day: add `?today=2026-12-20` to the URL.
-- Maintenance: see `MAINTENANCE.md`.
 - OG image: `og/og.png` (1200 x 630); the OG tags in `index.html` point at https://playing-santa-hub.vercel.app/.
 
 ## How to use
