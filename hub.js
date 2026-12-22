@@ -73,8 +73,10 @@ function shareButton() {
     timer = setTimeout(() => { label.textContent = "Share"; status.textContent = ""; }, 2200);
   };
   btn.addEventListener("click", async () => {
-    // Two fields: the share sheet puts `text` first and `url` last in the draft.
-    const data = { title: config.seriesName, text: SHARE_TEXT, url };
+    // Phones: two fields (`text` first, `url` last), which lets iMessage show the preview card.
+    // Desktop share sheets (macOS Messages) drop `text` when `url` is present, so the whole message goes in `text`.
+    const touch = matchMedia("(pointer: coarse)").matches;
+    const data = touch ? { title: config.seriesName, text: SHARE_TEXT, url } : { title: config.seriesName, text: `${SHARE_TEXT} ${url}` };
     if (navigator.share) {
       try { await navigator.share(data); return; } catch (err) { if (err && err.name === "AbortError") return; }
     }
