@@ -2,7 +2,7 @@
 // Preview: add ?today=YYYY-MM-DD to the URL to test locked and opened states.
 import config from "./series-config.js";
 import { sparkleSVG, revealOnScroll } from "./tokens/graphics.js";
-import { starSVG, arrowSVG, giftSVG, openGiftSVG, snowfield } from "./hub-art.js";
+import { starSVG, arrowSVG, shareSVG, giftSVG, openGiftSVG, snowfield } from "./hub-art.js";
 
 const STORE_KEY = "ps-hub-opened";
 
@@ -56,6 +56,35 @@ function pillButton(url, label, variant, newTab = false) {
   return a;
 }
 
+const SHARE_INTRO = "I am playing Santa this year and giving out FREE gift apps. Check out my playful experiment:";
+const SHARE_SIGNOFF = "- With love, Rupak Ganguly";
+
+/** Share pill: native share sheet where available, otherwise copies the message with the hub link. */
+function shareButton() {
+  const url = config.hubUrl || location.href.split("?")[0];
+  const label = el("span", { text: "Share" });
+  const btn = el("button", { class: "btn btn--ghost btn--share", type: "button" });
+  const status = el("span", { class: "visually-hidden", role: "status", "aria-live": "polite" });
+  btn.append(label, svgHolder("btn-icon", shareSVG(14)), status);
+  let timer = 0;
+  const flash = (text) => {
+    label.textContent = text; status.textContent = text;
+    clearTimeout(timer);
+    timer = setTimeout(() => { label.textContent = "Share"; status.textContent = ""; }, 2200);
+  };
+  btn.addEventListener("click", async () => {
+    // The whole message goes in `text` so the sign-off lands after the link (a separate `url` field is always appended last).
+    const message = `${SHARE_INTRO} ${url} ${SHARE_SIGNOFF}`;
+    const data = { title: config.seriesName, text: message };
+    if (navigator.share) {
+      try { await navigator.share(data); return; } catch (err) { if (err && err.name === "AbortError") return; }
+    }
+    try { await navigator.clipboard.writeText(message); flash("Message copied"); }
+    catch { flash("Copy: " + url); }
+  });
+  return btn;
+}
+
 const today = todayISO();
 const marks = loadMarks();
 const gifts = config.gifts;
@@ -74,7 +103,7 @@ navCount.textContent = `${openCount} of ${gifts.length} open`;
 navCount.hidden = false;
 
 const intro = document.getElementById("intro-link");
-intro.replaceChildren(pillButton(config.introPostUrl, "Read the intro post", "intro", true));
+intro.replaceChildren(pillButton(config.introPostUrl, "Read the intro post", "intro", true), shareButton());
 
 // Feature panel: a swipeable carousel of the opened gifts only. Starts on the latest. Before Gift 1 opens it shows one wrapped slide.
 const feature = document.getElementById("feature");

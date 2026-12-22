@@ -13,6 +13,11 @@ export function arrowSVG(size = 14) {
   return `<svg width="${size}" height="${size}" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
 
+/** Share glyph: box with an upward arrow. Decorative. */
+export function shareSVG(size = 14) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M8 10V2.5M5.25 5 8 2.25 10.75 5M4 7.5H3.5v6h9v-6H12" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+
 /** Wrapped gift. Box and lid use currentColor; ribbon is gold. Decorative. */
 export function giftSVG({ size = 64, ribbon = GOLD } = {}) {
   return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">
