@@ -6,7 +6,7 @@ Stub created in Phase 0; fill in during Phase 3 (Jan 2 - Jan 9). One row per sta
 | --- | --- | --- | --- | --- |
 | Holiday dates file | Advent Calendar and Gift Draw date data (`data/*.json`, "Data as of") | TBD by author (cite an official calendar source per holiday) | Dec 2027 | Refresh dates, bump "Data as of", redeploy |
 | Wording in Safe to Share? | Gift 14 card text and policy line | TBD (no vendor-specific claims; cite none unless added) | Dec 2027 | Re-read labels (Generally fine / Check first / Avoid), second reader approves |
-| Santa's Sorting Office | Gift 7 task cards and caveat | TBD | Dec 2027 | Re-read as starting heuristics, keep "starting point, not advice" caveat |
+| Call Home Planner | Gift 7 time-zone logic, friendly-hours default and DST caveat | TBD | Dec 2027 | Re-check Intl time zone behavior in current browsers and the DST caveat wording |
 | AI Adoption Roadmap 30-60-90 | Gift 16 questions and caveat | TBD | Dec 2027 | Re-read, keep "template to adapt, not a prescription" caveat |
 
 ## Routine
