@@ -59,7 +59,7 @@ function pillButton(url, label, variant, newTab = false) {
 // Sign-off sits before the link so the link is the last thing in the message (best chance of a rich preview card).
 const SHARE_TEXT = "I am playing Santa this year and giving out FREE gift apps. - With love, Rupak Ganguly\n\nCheck out my playful experiment:";
 
-/** Share pill: native share sheet where available, otherwise copies the message with the hub link. */
+/** Share pill: native share sheet on phones and tablets, otherwise copies the message with the hub link. */
 function shareButton() {
   const url = config.hubUrl || location.href.split("?")[0];
   const label = el("span", { text: "Share" });
@@ -73,12 +73,11 @@ function shareButton() {
     timer = setTimeout(() => { label.textContent = "Share"; status.textContent = ""; }, 2200);
   };
   btn.addEventListener("click", async () => {
-    // Phones: two fields (`text` first, `url` last), which lets iMessage show the preview card.
-    // Desktop share sheets (macOS Messages) drop `text` when `url` is present, so the whole message goes in `text`.
+    // Phones: share sheet with two fields (`text` first, `url` last) so iMessage can show the preview card.
+    // Desktop: macOS share sheets keep only the link and drop the text, so copy the full message to paste instead.
     const touch = matchMedia("(pointer: coarse)").matches;
-    const data = touch ? { title: config.seriesName, text: SHARE_TEXT, url } : { title: config.seriesName, text: `${SHARE_TEXT} ${url}` };
-    if (navigator.share) {
-      try { await navigator.share(data); return; } catch (err) { if (err && err.name === "AbortError") return; }
+    if (touch && navigator.share) {
+      try { await navigator.share({ title: config.seriesName, text: SHARE_TEXT, url }); return; } catch (err) { if (err && err.name === "AbortError") return; }
     }
     try { await navigator.clipboard.writeText(`${SHARE_TEXT} ${url}`); flash("Message copied"); }
     catch { flash("Copy: " + url); }
