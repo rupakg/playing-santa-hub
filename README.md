@@ -1,5 +1,7 @@
 # Playing Santa: Gifts Unwrapped (Hub)
 
+![Playing Santa: Gifts Unwrapped preview](og/og.png)
+
 Part of the Playing Santa: Gifts Unwrapped series.
 
 Try it: [Gifting Apps Hub](https://playing-santa-hub.vercel.app/)
