@@ -178,7 +178,7 @@ const config = {
       "stack": "Next.js",
       "effort": "M",
       "skin": "utility",
-      "accent": "#2F4B8A",
+      "accent": "#1E7430",
       "appUrl": "",
       "postUrl": ""
     },
