@@ -155,7 +155,7 @@ const config = {
       "effort": "M",
       "skin": "warm",
       "accent": "#B0442D",
-      "appUrl": "",
+      "appUrl": "https://gift-11-elf-workshop.vercel.app/",
       "postUrl": ""
     },
     {
