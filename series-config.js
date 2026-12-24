@@ -179,7 +179,7 @@ const config = {
       "effort": "M",
       "skin": "utility",
       "accent": "#1E7430",
-      "appUrl": "",
+      "appUrl": "https://gift-13-fresh-start-planner.vercel.app/",
       "postUrl": ""
     },
     {
