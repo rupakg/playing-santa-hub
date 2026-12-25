@@ -191,7 +191,7 @@ const config = {
       "effort": "S",
       "skin": "utility",
       "accent": "#2F6B2F",
-      "appUrl": "",
+      "appUrl": "https://gift-14-safe-to-share.vercel.app/",
       "postUrl": ""
     },
     {
