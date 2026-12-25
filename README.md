@@ -18,18 +18,37 @@ Calendar page for the series: 16 numbered boxes. Locked boxes show "Gift N opens
 2. A locked box shows "Gift N opens on" its date. An opened box links to the app and to its build-story post.
 3. Pick a box to open the gift, try it, then pass it on to someone who would use it.
 4. Optional: tick **I opened this** on a box to keep track of what you have tried. This is saved in your browser only.
-5. Come back each day for the next box, through Jan 2.
+5. Come back each day for the next box, through Jan 2. A small card tells you when a new gift has been unwrapped.
+6. Optional: choose **Remind me** to get a 10:30 reminder, in your own time zone, for each gift.
+
+## Reminders
+
+**New gift card** (`reminder.js`)
+
+- A small card in the bottom corner (full width on phones) with a gift icon, "Gift N has been unwrapped for you", the app name and an **Open it** button.
+- It announces the newest opened gift that has an `appUrl`. Older gifts not yet announced are counted as "and 2 more waiting". A gift marked **I opened this** is left out.
+- Closing it (the close button, Escape or **Open it**) keeps it closed until a newer gift opens. This is remembered in `localStorage`, so another browser or a private window shows it again.
+- With `?today=YYYY-MM-DD`, the card ignores and does not change what is stored, so any day can be previewed.
+
+**Remind me** (`gifts.ics`)
+
+- One reminder per gift at 10:30 local time on its release date. The entries give the gift number and link to the hub, without app names.
+- The button is hidden once the last gift has opened.
+- `gifts.ics` is generated from `series-config.json`. After a date or hub URL change, run `npm run calendar` and commit the file. `npm run build` fails if it is out of date.
+- The reminders are added once by the visitor. There is no server and no push notification.
 
 ## Stack
 
-Plain HTML, CSS and ES modules. No dependencies, no build step, no backend, no third-party scripts, no API keys. The optional "I opened this" mark is remembered in `localStorage` only.
+Plain HTML, CSS and ES modules. No dependencies, no build step, no backend, no third-party scripts, no API keys. The optional "I opened this" mark and the last announced gift are remembered in `localStorage` only.
 
 ## Run it
 
 ```
 python3 -m http.server 9000   # then open http://localhost:9000 (ES modules need http, not file://)
 npm run lint
-npm run build                 # repo check: LICENSE, README, disclaimer, no third-party scripts, key scan
+npm test                      # reminder rules
+npm run calendar              # regenerate gifts.ics
+npm run build                 # repo check (LICENSE, README, disclaimer, no third-party scripts, key scan) and gifts.ics is current
 ```
 
 Local port: 9000 (hub), 9001 for gift 1, 9002 for gift 2, and so on (9000 + gift number).

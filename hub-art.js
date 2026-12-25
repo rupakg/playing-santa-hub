@@ -18,6 +18,11 @@ export function shareSVG(size = 14) {
   return `<svg width="${size}" height="${size}" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M8 10V2.5M5.25 5 8 2.25 10.75 5M4 7.5H3.5v6h9v-6H12" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
 
+/** Calendar glyph. Decorative. */
+export function calendarSVG(size = 14) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M3 3.5h10v10H3zM3 6.5h10M5.5 2v3M10.5 2v3M8 8.25v3.5M6.25 10h3.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+
 /** Wrapped gift. Box and lid use currentColor; ribbon is gold. Decorative. */
 export function giftSVG({ size = 64, ribbon = GOLD } = {}) {
   return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">

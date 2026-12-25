@@ -1,0 +1,246 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//playing-santa-hub//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Playing Santa gifts
+BEGIN:VEVENT
+UID:gift-01@playing-santa-hub.vercel.app
+DTSTAMP:20261201T000000Z
+DTSTART:20261218T103000
+DURATION:PT15M
+SUMMARY:Playing Santa: Gift 1 has been unwrapped
+DESCRIPTION:Open it at https://playing-santa-hub.vercel.app/
+URL:https://playing-santa-hub.vercel.app/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Playing Santa: Gift 1 has been unwrapped
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gift-02@playing-santa-hub.vercel.app
+DTSTAMP:20261201T000000Z
+DTSTART:20261219T103000
+DURATION:PT15M
+SUMMARY:Playing Santa: Gift 2 has been unwrapped
+DESCRIPTION:Open it at https://playing-santa-hub.vercel.app/
+URL:https://playing-santa-hub.vercel.app/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Playing Santa: Gift 2 has been unwrapped
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gift-03@playing-santa-hub.vercel.app
+DTSTAMP:20261201T000000Z
+DTSTART:20261220T103000
+DURATION:PT15M
+SUMMARY:Playing Santa: Gift 3 has been unwrapped
+DESCRIPTION:Open it at https://playing-santa-hub.vercel.app/
+URL:https://playing-santa-hub.vercel.app/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Playing Santa: Gift 3 has been unwrapped
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gift-04@playing-santa-hub.vercel.app
+DTSTAMP:20261201T000000Z
+DTSTART:20261221T103000
+DURATION:PT15M
+SUMMARY:Playing Santa: Gift 4 has been unwrapped
+DESCRIPTION:Open it at https://playing-santa-hub.vercel.app/
+URL:https://playing-santa-hub.vercel.app/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Playing Santa: Gift 4 has been unwrapped
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gift-05@playing-santa-hub.vercel.app
+DTSTAMP:20261201T000000Z
+DTSTART:20261222T103000
+DURATION:PT15M
+SUMMARY:Playing Santa: Gift 5 has been unwrapped
+DESCRIPTION:Open it at https://playing-santa-hub.vercel.app/
+URL:https://playing-santa-hub.vercel.app/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Playing Santa: Gift 5 has been unwrapped
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gift-06@playing-santa-hub.vercel.app
+DTSTAMP:20261201T000000Z
+DTSTART:20261223T103000
+DURATION:PT15M
+SUMMARY:Playing Santa: Gift 6 has been unwrapped
+DESCRIPTION:Open it at https://playing-santa-hub.vercel.app/
+URL:https://playing-santa-hub.vercel.app/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Playing Santa: Gift 6 has been unwrapped
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gift-07@playing-santa-hub.vercel.app
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T103000
+DURATION:PT15M
+SUMMARY:Playing Santa: Gift 7 has been unwrapped
+DESCRIPTION:Open it at https://playing-santa-hub.vercel.app/
+URL:https://playing-santa-hub.vercel.app/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Playing Santa: Gift 7 has been unwrapped
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gift-08@playing-santa-hub.vercel.app
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T103000
+DURATION:PT15M
+SUMMARY:Playing Santa: Gift 8 has been unwrapped
+DESCRIPTION:Open it at https://playing-santa-hub.vercel.app/
+URL:https://playing-santa-hub.vercel.app/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Playing Santa: Gift 8 has been unwrapped
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gift-09@playing-santa-hub.vercel.app
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T103000
+DURATION:PT15M
+SUMMARY:Playing Santa: Gift 9 has been unwrapped
+DESCRIPTION:Open it at https://playing-santa-hub.vercel.app/
+URL:https://playing-santa-hub.vercel.app/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Playing Santa: Gift 9 has been unwrapped
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gift-10@playing-santa-hub.vercel.app
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T103000
+DURATION:PT15M
+SUMMARY:Playing Santa: Gift 10 has been unwrapped
+DESCRIPTION:Open it at https://playing-santa-hub.vercel.app/
+URL:https://playing-santa-hub.vercel.app/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Playing Santa: Gift 10 has been unwrapped
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gift-11@playing-santa-hub.vercel.app
+DTSTAMP:20261201T000000Z
+DTSTART:20261228T103000
+DURATION:PT15M
+SUMMARY:Playing Santa: Gift 11 has been unwrapped
+DESCRIPTION:Open it at https://playing-santa-hub.vercel.app/
+URL:https://playing-santa-hub.vercel.app/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Playing Santa: Gift 11 has been unwrapped
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gift-12@playing-santa-hub.vercel.app
+DTSTAMP:20261201T000000Z
+DTSTART:20261229T103000
+DURATION:PT15M
+SUMMARY:Playing Santa: Gift 12 has been unwrapped
+DESCRIPTION:Open it at https://playing-santa-hub.vercel.app/
+URL:https://playing-santa-hub.vercel.app/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Playing Santa: Gift 12 has been unwrapped
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gift-13@playing-santa-hub.vercel.app
+DTSTAMP:20261201T000000Z
+DTSTART:20261230T103000
+DURATION:PT15M
+SUMMARY:Playing Santa: Gift 13 has been unwrapped
+DESCRIPTION:Open it at https://playing-santa-hub.vercel.app/
+URL:https://playing-santa-hub.vercel.app/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Playing Santa: Gift 13 has been unwrapped
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gift-14@playing-santa-hub.vercel.app
+DTSTAMP:20261201T000000Z
+DTSTART:20261231T103000
+DURATION:PT15M
+SUMMARY:Playing Santa: Gift 14 has been unwrapped
+DESCRIPTION:Open it at https://playing-santa-hub.vercel.app/
+URL:https://playing-santa-hub.vercel.app/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Playing Santa: Gift 14 has been unwrapped
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gift-15@playing-santa-hub.vercel.app
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T103000
+DURATION:PT15M
+SUMMARY:Playing Santa: Gift 15 has been unwrapped
+DESCRIPTION:Open it at https://playing-santa-hub.vercel.app/
+URL:https://playing-santa-hub.vercel.app/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Playing Santa: Gift 15 has been unwrapped
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gift-16@playing-santa-hub.vercel.app
+DTSTAMP:20261201T000000Z
+DTSTART:20270102T103000
+DURATION:PT15M
+SUMMARY:Playing Santa: Gift 16 has been unwrapped
+DESCRIPTION:Open it at https://playing-santa-hub.vercel.app/
+URL:https://playing-santa-hub.vercel.app/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Playing Santa: Gift 16 has been unwrapped
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+END:VCALENDAR

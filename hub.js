@@ -2,7 +2,8 @@
 // Preview: add ?today=YYYY-MM-DD to the URL to test locked and opened states.
 import config from "./series-config.js";
 import { sparkleSVG, revealOnScroll } from "./tokens/graphics.js";
-import { starSVG, arrowSVG, shareSVG, giftSVG, openGiftSVG, snowfield } from "./hub-art.js";
+import { starSVG, arrowSVG, shareSVG, calendarSVG, giftSVG, openGiftSVG, snowfield } from "./hub-art.js";
+import { showReminder } from "./reminder.js";
 
 const STORE_KEY = "ps-hub-opened";
 
@@ -85,6 +86,13 @@ function shareButton() {
   return btn;
 }
 
+/** Link to the generated calendar file. No `download` attribute, so iPhones offer to add the events. */
+function calendarButton() {
+  const a = el("a", { class: "btn btn--outline", href: "gifts.ics", type: "text/calendar" });
+  a.append(el("span", { text: "Remind me" }), svgHolder("btn-icon", calendarSVG(14)));
+  return a;
+}
+
 const today = todayISO();
 const marks = loadMarks();
 const gifts = config.gifts;
@@ -104,6 +112,8 @@ navCount.hidden = false;
 
 const intro = document.getElementById("intro-link");
 intro.replaceChildren(pillButton(config.introPostUrl, "Read the intro post", "intro", true), shareButton());
+// Reminders are only useful while there are gifts still to open.
+if (next) intro.append(calendarButton());
 
 // Feature panel: a swipeable carousel of the opened gifts only. Starts on the latest. Before Gift 1 opens it shows one wrapped slide.
 const feature = document.getElementById("feature");
@@ -214,7 +224,10 @@ gifts.forEach((g, i) => {
 });
 revealOnScroll(grid);
 
-if (new URLSearchParams(location.search).has("today")) {
+const preview = new URLSearchParams(location.search).has("today");
+showReminder({ gifts, today, marks, preview });
+
+if (preview) {
   const note = document.getElementById("today-note");
   note.textContent = `Preview mode: showing the calendar as of ${today}.`;
   note.hidden = false;

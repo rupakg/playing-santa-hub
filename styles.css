@@ -145,7 +145,45 @@
 .btn--light .btn-icon { background: rgba(30, 59, 49, 0.1); }
 .btn--ghost-light { color: var(--on-ever); box-shadow: inset 0 0 0 1px rgba(251, 246, 238, 0.32); }
 .btn--ghost-light .btn-icon { background: rgba(251, 246, 238, 0.12); }
-.btn:focus-visible, .text-link:focus-visible, .mark input:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.btn--outline:focus-visible, .btn:focus-visible, .text-link:focus-visible, .mark input:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.btn--outline { color: var(--ever); background: var(--surface); box-shadow: inset 0 0 0 1px rgba(30, 59, 49, 0.28), var(--shadow-2); }
+.btn--outline .btn-icon { background: rgba(30, 59, 49, 0.1); }
+
+/* ---------- New gift reminder: small double-bezel card, bottom corner (full width on phones) ---------- */
+.reminder {
+  position: fixed; z-index: 50;
+  left: var(--space-3); right: var(--space-3); bottom: calc(var(--space-3) + var(--safe-bottom));
+  padding: 5px; border-radius: 1.5rem;
+  background: rgba(90, 60, 30, 0.08); box-shadow: 0 0 0 1px var(--ring), 0 22px 44px -20px rgba(90, 60, 30, 0.45);
+}
+.reminder-core {
+  display: flex; align-items: flex-start; gap: var(--space-3);
+  padding: var(--space-4) var(--space-2) var(--space-4) var(--space-4); border-radius: calc(1.5rem - 5px);
+  background: var(--surface); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+.reminder-icon { display: inline-flex; flex: none; color: #A8322D; }
+.reminder-copy { flex: 1; min-width: 0; display: grid; justify-items: start; gap: var(--space-2); }
+.reminder-copy p { margin: 0; overflow-wrap: anywhere; }
+.reminder-title { font-family: var(--serif); font-size: var(--text-lg); line-height: 1.15; letter-spacing: -0.02em; }
+.reminder-sub { font-size: var(--text-sm); color: var(--muted); }
+.reminder-open { margin-top: var(--space-1); }
+.reminder-close {
+  flex: none; width: var(--tap); height: var(--tap); margin-top: -10px; border: 0; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center; color: var(--muted); background: transparent; cursor: pointer;
+  transition: transform 500ms var(--ease-hub), background-color 400ms var(--ease-hub);
+}
+.reminder-close:active { transform: scale(0.94); }
+.reminder-close:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .reminder-close:hover { background: var(--surface-2); } }
+/* Room to scroll the footer clear of the card. */
+.hub.has-reminder { padding-bottom: 11rem; }
+@media (min-width: 600px) { .reminder { left: auto; width: 24rem; right: var(--space-5); bottom: calc(var(--space-5) + var(--safe-bottom)); } }
+@media (prefers-reduced-motion: no-preference) {
+  .reminder { animation: reminder-in 700ms var(--ease-hub) both; }
+  @keyframes reminder-in { from { opacity: 0; transform: translate3d(0, 1.5rem, 0); } to { opacity: 1; transform: none; } }
+}
+@media print { .reminder { display: none; } }
 
 /* ---------- Text links ---------- */
 .text-link { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); font-size: var(--text-sm); font-weight: 600; color: var(--accent, var(--text)); text-decoration: none; }

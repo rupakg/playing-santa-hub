@@ -16,3 +16,5 @@ jobs:
         run: npm run lint
       - name: Build (plain-file check - LICENSE, README, disclaimer, third-party scripts, key-pattern scan)
         run: npm run build
+      - name: Test (reminder rules)
+        run: npm test
