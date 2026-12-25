@@ -143,7 +143,7 @@ const config = {
       "effort": "M",
       "skin": "warm",
       "accent": "#2E6A4F",
-      "appUrl": "",
+      "appUrl": "https://gift-10-thank-you-notes.vercel.app/",
       "postUrl": ""
     },
     {
