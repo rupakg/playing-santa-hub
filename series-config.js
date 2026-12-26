@@ -203,7 +203,7 @@ const config = {
       "effort": "S",
       "skin": "warm",
       "accent": "#9C3D1A",
-      "appUrl": "",
+      "appUrl": "https://gift-15-token-stocking.vercel.app/",
       "postUrl": ""
     },
     {
