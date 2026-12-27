@@ -215,7 +215,7 @@ const config = {
       "effort": "M",
       "skin": "utility",
       "accent": "#7A3E2B",
-      "appUrl": "",
+      "appUrl": "https://gift-16-ai-adoption-roadmap.vercel.app/",
       "postUrl": ""
     }
   ]
