@@ -1,4 +1,4 @@
-// GENERATED from series-config.json by execution/scripts/holiday_sync_templates.py. Do not edit.
+// GENERATED from series-config.json by execution/scripts/15-days-of-holiday-giving/holiday_sync_templates.py. Do not edit.
 const config = {
   "seriesName": "Playing Santa: Gifts Unwrapped",
   "titlePattern": "Playing Santa, Unwrapping Gift {n}: {app}",
